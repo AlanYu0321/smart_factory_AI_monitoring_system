@@ -74,6 +74,9 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- How does the system reject invalid images, inspection results, process metrics, or missing production metadata?
+- How are low-confidence AI results, model failures, or unavailable recommendation services shown for human review?
+- What access is denied when an unauthenticated or unauthorized user calls the API, dashboard, or model endpoint?
 
 ## Requirements *(mandatory)*
 
@@ -89,16 +92,22 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: System MUST expose AI, database, and production-data operations through backend APIs only
+- **FR-007**: System MUST validate production data before persistence and return reviewable rejection reasons
+- **FR-008**: System MUST show AI confidence, rationale, source data, and review status when AI output affects operator decisions
+- **FR-009**: System MUST protect dashboard, API, model, and database access with authentication and authorization
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-011**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+- **AI Result**: [Defect prediction, confidence, rationale, model version, source input, review status]
+- **Recommendation**: [Suggested action, rationale, affected metric, approval state, operator feedback]
 
 ## Success Criteria *(mandatory)*
 
@@ -113,6 +122,8 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-005**: [AI/business metric, e.g., "Reduce false-positive defect reviews by 20% while preserving recall"]
+- **SC-006**: [Operator workflow metric, e.g., "Operators can review AI rationale and approve/reject recommendations in under 30 seconds"]
 
 ## Assumptions
 
@@ -126,3 +137,4 @@
 - [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+- [Assumption about model deployment boundary, e.g., "Initial model service runs in local Docker and can later move behind an independent service endpoint"]

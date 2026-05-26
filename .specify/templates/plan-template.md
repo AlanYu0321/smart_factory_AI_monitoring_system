@@ -26,12 +26,33 @@
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**AI Workflow Slice**: [data input -> model service -> backend API -> database -> dashboard -> recommendation, or N/A]
+**Business Metric**: [defect rate, processing time, false-positive rate, throughput, downtime, review time, or N/A]
+**Human Review Path**: [operator confirmation/review workflow for AI output, or N/A]
+**Data Quality Rules**: [schema, metadata, timestamp, station/line identity, rejection handling, or N/A]
+**Security Boundary**: [authn/authz, secret handling, API/model/database access controls, or N/A]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- End-to-end MVP: Plan preserves a working slice from validated data input through
+  AI/model service, backend API, persistence, dashboard visibility, and AI-agent
+  recommendation when the feature touches AI behavior.
+- Backend-first: Frontend and clients access AI, database, and production data only
+  through backend APIs with documented contracts and structured errors.
+- Model-as-a-Service: Computer vision, LLM, and agent behavior are isolated behind
+  replaceable service interfaces with health and failure modes.
+- Human-in-the-loop: AI outputs expose confidence, rationale, source data, review
+  status, and operator confirmation or auditable approval policy where actions are
+  triggered.
+- Measurable impact: Feature defines the operational metric and instrumentation
+  needed to evaluate success.
+- Data quality: Input validation is defined before storage or analysis.
+- Security and access control: Authn/authz, secret isolation, environment
+  configuration, and privileged-action logging are covered.
+- Scalable local-first deployment: Local Docker path is defined and future
+  Kafka/Kubernetes/cloud/multi-line assumptions are not blocked.
 
 ## Project Structure
 

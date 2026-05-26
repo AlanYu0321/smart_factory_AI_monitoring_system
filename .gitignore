@@ -1,0 +1,39 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Spec Kit / agent-generated planning files
+.specify/
+.agents/
+specs/
+AGENTS.md
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+dashboard/dist/
+dashboard/build/
+coverage/
+*.log
+
+# Local data
+data/*.db
+data/*.sqlite
+data/images/*
+!data/images/.gitkeep
